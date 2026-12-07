@@ -754,7 +754,7 @@ function createClient() { return { from: B, auth: { getSession: async () => ({ d
 const SB_URL = "https://svjlqxkqvvanclemddce.supabase.co";
 const SB_KEY = "sb_publishable_YHELTOfBVYlvmLKTAb99ww_RWTwf6bb";
 const sb = createClient(SB_URL, SB_KEY);
-const APP_VER = "1796649006";
+const APP_VER = "1796649058";
 /* новая версия на сайте — телевизор перезагрузится сам */
 setInterval(async () => { try { const t = await (await fetch("version.txt?" + Date.now(), { cache: "no-store" })).text(); const v = t.trim(); if (v && v !== APP_VER && new URLSearchParams(location.search).get("v") !== v && !document.querySelector("#formOv.open, #camOv.open, #loginOv.open")) location.replace(location.pathname + "?v=" + v); } catch (e) {} }, 5 * 60000);
 /* ---------- Леона: контент по возрасту (месяцы) ---------- */
@@ -1725,6 +1725,7 @@ addEventListener("load",()=>{document.body.appendChild(b);
  b.querySelector(".ln").onclick=e=>{e.stopPropagation();i=(i+1)%L.length;sh()};
  b.onclick=close;addEventListener("keydown",e=>{if(!b.classList.contains("on"))return;if(e.key==="Escape"||e.key==="Backspace")close();if(e.key==="ArrowRight")b.querySelector(".ln").click();if(e.key==="ArrowLeft")b.querySelector(".lp").click()})});
 })();
+;if (/CrOS/.test(navigator.userAgent)) { const fs = () => { if (!document.fullscreenElement && !document.querySelector("#lbx.on")) document.documentElement.requestFullscreen?.().catch(() => {}); }; addEventListener("pointerup", fs); addEventListener("keydown", fs); }
 
 
 function spark(a) { if (a.length < 2) return ""; const W = 200, H = 60, mn = Math.min(...a), mx = Math.max(...a); const p = a.map((v, i) => [i * W / (a.length - 1), H - 6 - (v - mn) / ((mx - mn) || 1) * (H - 12)]); return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polyline points="${p.map(x => x.join(",")).join(" ")}" fill="none" stroke="#ffb340" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>`; }
