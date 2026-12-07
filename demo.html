@@ -515,6 +515,14 @@ body.phone #nav .rnav{order:-1}
 .mg-tx b{display:block;font-size:clamp(16px,1.35vw,22px);font-weight:600}
 .mg-tx span{display:block;opacity:.8;font-size:clamp(14px,1.1vw,18px);margin-top:3px}
 .magic.open .mg-tx span{color:#ffd6a8;opacity:1;font-weight:600}
+
+#pgrid img{cursor:pointer}
+#lbx{position:fixed;inset:0;z-index:9000;background:rgba(5,8,20,.94);display:none;align-items:center;justify-content:center}
+#lbx.on{display:flex}
+#lbx img{max-width:92vw;max-height:92vh;border-radius:18px;object-fit:contain}
+#lbx button{position:absolute;top:50%;transform:translateY(-50%);width:90px;height:90px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:44px}
+#lbx .lp{left:24px}#lbx .ln{right:24px}
+#lbx .lc{top:50px;right:24px;transform:none;width:70px;height:70px;font-size:34px}
 </style>
 </head>
 <body>
@@ -735,7 +743,7 @@ function createClient() { return { from: B, auth: { getSession: async () => ({ d
 const SB_URL = "https://svjlqxkqvvanclemddce.supabase.co";
 const SB_KEY = "sb_publishable_YHELTOfBVYlvmLKTAb99ww_RWTwf6bb";
 const sb = createClient(SB_URL, SB_KEY);
-const APP_VER = "1796648261";
+const APP_VER = "1796648416";
 /* новая версия на сайте — телевизор перезагрузится сам */
 setInterval(async () => { try { const t = await (await fetch("version.txt?" + Date.now(), { cache: "no-store" })).text(); const v = t.trim(); if (v && v !== APP_VER && new URLSearchParams(location.search).get("v") !== v && !document.querySelector("#formOv.open, #camOv.open, #loginOv.open")) location.replace(location.pathname + "?v=" + v); } catch (e) {} }, 5 * 60000);
 /* ---------- Леона: контент по возрасту (месяцы) ---------- */
@@ -1694,6 +1702,16 @@ function show(){const ru=(localStorage.getItem("fs-lang")||'"ru"').includes("ru"
 addEventListener("load",()=>{const m=el("magic");if(!m)return;show();
  m.onclick=()=>{if(mode===1&&!m.classList.contains("open")&&m._a){m.classList.add("open");el("mgS").textContent="👉 "+m._a;return}if(mode===1)i++;mode=mode===1&&ny()?0:1;show()};
  setInterval(()=>{if(window.__sleep)return;mode=mode===1&&ny()?0:1;if(mode===1)i++;show()},120000)});
+})();
+
+;(function(){
+let L=[],i=0;const b=document.createElement("div");b.id="lbx";b.innerHTML='<img alt=""><button class="lp">‹</button><button class="ln">›</button><button class="lc">✕</button>';
+const sh=()=>{b.querySelector("img").src=L[i]};const close=()=>b.classList.remove("on");
+addEventListener("load",()=>{document.body.appendChild(b);
+ document.addEventListener("click",e=>{const im=e.target.closest&&e.target.closest("#pgrid img");if(!im)return;L=[...document.querySelectorAll("#pgrid img")].map(x=>x.src);i=L.indexOf(im.src);sh();b.classList.add("on")});
+ b.querySelector(".lp").onclick=e=>{e.stopPropagation();i=(i-1+L.length)%L.length;sh()};
+ b.querySelector(".ln").onclick=e=>{e.stopPropagation();i=(i+1)%L.length;sh()};
+ b.onclick=close;addEventListener("keydown",e=>{if(!b.classList.contains("on"))return;if(e.key==="Escape"||e.key==="Backspace")close();if(e.key==="ArrowRight")b.querySelector(".ln").click();if(e.key==="ArrowLeft")b.querySelector(".lp").click()})});
 })();
 
 
