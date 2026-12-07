@@ -702,7 +702,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 const SB_URL = "https://svjlqxkqvvanclemddce.supabase.co";
 const SB_KEY = "sb_publishable_YHELTOfBVYlvmLKTAb99ww_RWTwf6bb";
 const sb = createClient(SB_URL, SB_KEY);
-const APP_VER = "1796648234";
+const APP_VER = "1796648261";
 /* новая версия на сайте — телевизор перезагрузится сам */
 setInterval(async () => { try { const t = await (await fetch("version.txt?" + Date.now(), { cache: "no-store" })).text(); const v = t.trim(); if (v && v !== APP_VER && new URLSearchParams(location.search).get("v") !== v && !document.querySelector("#formOv.open, #camOv.open, #loginOv.open")) location.replace(location.pathname + "?v=" + v); } catch (e) {} }, 5 * 60000);
 /* ---------- Леона: контент по возрасту (месяцы) ---------- */
@@ -1102,7 +1102,7 @@ function renderHints() {
   if (!$("hints")) return;
   const l = L(), out = [], now = Date.now(), t = tod();
   if (t === "morning") { const kids = S.kids.filter(k => k.name !== "Леона").slice(0, 2); out.push(["sun", `${l.hMorning}: ${kids.map(k => `${esc(k.name)} ${S.ritual.filter(r => r.kid_id === k.id && r.mode === "morning").length}/4`).join(" · ")}`, "kids"]); }
-  if (t === "evening") out.push(["moon", l.hEvening, "kids"]);
+
   const kid = baby();
   if (kid) {
     const si = sleepIntervals(bEnt());
