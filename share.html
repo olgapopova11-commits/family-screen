@@ -1,0 +1,10 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Показать на Луми</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon-192.png">
+<style>body{margin:0;min-height:100vh;font:18px -apple-system,system-ui,sans-serif;color:#fff;background:linear-gradient(180deg,#4a2346,#8a3b62 35%,#d0667a 70%,#f39a7c);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;box-sizing:border-box;text-align:center}
+h1{font-size:30px;margin:0}label{display:block;width:100%;max-width:340px;padding:26px 0;border-radius:24px;background:#fff;color:#8a3b62;font-size:22px;font-weight:700}#st{min-height:1.5em;opacity:.9}</style></head><body>
+<h1>Показать на телевизоре</h1><label>📷 Выбрать фото<input id="f" type="file" accept="image/*" multiple hidden></label><div id="st"></div>
+<script>
+const F="https://svjlqxkqvvanclemddce.supabase.co/functions/v1/share?k=lumi-show-5p2x",st=document.getElementById("st");
+async function shrink(file){const im=await createImageBitmap(file,{imageOrientation:"from-image"}).catch(()=>null);if(!im)return file;const k=Math.min(1,1920/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,"image/jpeg",.85))}
+document.getElementById("f").onchange=async e=>{const fs=[...e.target.files];for(let i=0;i<fs.length;i++){st.textContent=`Отправляю ${i+1} из ${fs.length}…`;try{const b=await shrink(fs[i]);const r=await fetch(F,{method:"POST",headers:{"content-type":"image/jpeg"},body:b});if(!r.ok)throw 0}catch(x){st.textContent="Не получилось, попробуйте ещё раз";return}if(i<fs.length-1)await new Promise(r=>setTimeout(r,6000))}st.textContent="✅ Уже на экране!";e.target.value=""};
+</script></body></html>

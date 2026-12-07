@@ -531,6 +531,7 @@ body[data-tod=night] .wx{filter:brightness(.75)!important}
 body .tint{background:none!important}
 #skyCv{opacity:.55}
 .glass{background:rgba(255,235,225,.13)}
+.shareqr{display:flex;gap:18px;align-items:center;margin:16px 0;padding:14px;border-radius:20px;background:rgba(255,255,255,.12)}.shareqr img{width:150px;height:150px;border-radius:12px;background:#fff}.shareqr b{display:block;font-size:22px}.shareqr span{opacity:.8}
 </style>
 </head>
 <body>
@@ -649,6 +650,7 @@ body .tint{background:none!important}
       <h2 data-n="hPhotos">Фото для экрана</h2>
       <p style="color:var(--soft);margin:0 0 14px" data-n="photoHelp">На экране показываются только выбранные фото.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn" id="gPhotos" data-n="gPick">Выбрать в Google Фото</button><label class="btn ghost" style="display:inline-block"><span data-n="photoAdd">С этого устройства</span><input type="file" id="photoIn" accept="image/*" multiple hidden></label><span id="gStatus" class="sub" style="margin:0"></span></div>
+      <div class="shareqr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=https%3A%2F%2Folgapopova11-commits.github.io%2Ffamily-screen%2Fshare.html" alt=""><div><b>Показать фото с телефона</b><span>Наведите камеру телефона на код, выберите фото — и оно сразу откроется на экране</span></div></div>
       <div class="pgrid" id="pgrid"></div>
     </article>
   </section>
@@ -718,7 +720,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 const SB_URL = "https://svjlqxkqvvanclemddce.supabase.co";
 const SB_KEY = "sb_publishable_YHELTOfBVYlvmLKTAb99ww_RWTwf6bb";
 const sb = createClient(SB_URL, SB_KEY);
-const APP_VER = "1796648469";
+const APP_VER = "1796648532";
 /* новая версия на сайте — телевизор перезагрузится сам */
 setInterval(async () => { try { const t = await (await fetch("version.txt?" + Date.now(), { cache: "no-store" })).text(); const v = t.trim(); if (v && v !== APP_VER && new URLSearchParams(location.search).get("v") !== v && !document.querySelector("#formOv.open, #camOv.open, #loginOv.open")) location.replace(location.pathname + "?v=" + v); } catch (e) {} }, 5 * 60000);
 /* ---------- Леона: контент по возрасту (месяцы) ---------- */
@@ -1632,6 +1634,7 @@ if (!isTV()) document.body.classList.add("phone");
 window.runRemote = cmd => {
   const [k, v] = String(cmd).split(/:(.*)/);
   const closeAll = () => { try { $("stX").click(); } catch (e) {} if (GM.on) stopGame(); $("drawOv").classList.remove("on"); $("nightOv").classList.remove("open"); };
+  if (k === "show") { window.__lbxShow && window.__lbxShow(v); return; }
   if (k === "view") { closeAll(); setView(v); }
   else if (k === "story") { setView("night"); storyOpen(); }
   else if (k === "game") { closeAll(); setView("kids"); startGame(v); }
@@ -1681,7 +1684,7 @@ addEventListener("load",()=>{const m=el("magic");if(!m)return;show();
 
 ;(function(){
 let L=[],i=0;const b=document.createElement("div");b.id="lbx";b.innerHTML='<img alt=""><button class="lp">‹</button><button class="ln">›</button><button class="lc">✕</button>';
-const sh=()=>{b.querySelector("img").src=L[i]};const close=()=>b.classList.remove("on");
+const sh=()=>{b.querySelector("img").src=L[i]};window.__lbxShow=u=>{L=[u];i=0;sh();b.classList.add("on");clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove("on"),10*60*1000)};const close=()=>b.classList.remove("on");
 addEventListener("load",()=>{document.body.appendChild(b);
  document.addEventListener("click",e=>{const im=e.target.closest&&e.target.closest("#pgrid img");if(!im)return;L=[...document.querySelectorAll("#pgrid img")].map(x=>x.src);i=L.indexOf(im.src);sh();b.classList.add("on")});
  b.querySelector(".lp").onclick=e=>{e.stopPropagation();i=(i-1+L.length)%L.length;sh()};
