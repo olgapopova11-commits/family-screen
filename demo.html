@@ -735,7 +735,7 @@ function createClient() { return { from: B, auth: { getSession: async () => ({ d
 const SB_URL = "https://svjlqxkqvvanclemddce.supabase.co";
 const SB_KEY = "sb_publishable_YHELTOfBVYlvmLKTAb99ww_RWTwf6bb";
 const sb = createClient(SB_URL, SB_KEY);
-const APP_VER = "1796648227";
+const APP_VER = "1796648234";
 /* новая версия на сайте — телевизор перезагрузится сам */
 setInterval(async () => { try { const t = await (await fetch("version.txt?" + Date.now(), { cache: "no-store" })).text(); const v = t.trim(); if (v && v !== APP_VER && new URLSearchParams(location.search).get("v") !== v && !document.querySelector("#formOv.open, #camOv.open, #loginOv.open")) location.replace(location.pathname + "?v=" + v); } catch (e) {} }, 5 * 60000);
 /* ---------- Леона: контент по возрасту (месяцы) ---------- */
@@ -1684,7 +1684,7 @@ document.documentElement.style.setProperty("--rf", store.get("fs-rf2", 1.3) + "f
 })();
 
 ;(function(){
-const RU=[["🐻","Зимой спит, летом ульи ворошит","Медведь"],["❄️","Белая морковка зимой растёт","Сосулька"],["⛄","Не дышит, не ест, а на солнце плачет","Снеговик"],["🐿️","Рыжая хозяйка, шишки собирает","Белка"],["🦊","Хитрая плутовка, рыжая головка","Лиса"],["🐰","Зимой белый, летом серый","Заяц"],["🌙","Ночью светит, днём спит","Луна"],["🎁","Под ёлкой лежит, всех детей веселит","Подарок"],["🧤","Пять братьев в одном домике","Варежка… то есть перчатка!"],["🐧","Птица, а не летает, в шубке-фраке ходит","Пингвин"]];
+const RU=[["🐻","Зимой спит, летом ульи ворошит","Медведь"],["❄️","Белая морковка зимой растёт","Сосулька"],["⛄","Не дышит, не ест, а на солнце плачет","Снеговик"],["🐿️","Рыжая хозяйка, шишки собирает","Белка"],["🦊","Хитрая плутовка, рыжая головка","Лиса"],["🐰","Зимой белый, летом серый","Заяц"],["🌙","Ночью светит, днём спит","Луна"],["🎁","Под ёлкой лежит, всех детей веселит","Подарок"],["🧤","Пять братьев в одном домике","Перчатка"],["🐧","Птица, а не летает, в шубке-фраке ходит","Пингвин"]];
 const EN=[["🐻","Sleeps all winter in a cave","A bear"],["⛄","Made of snow, has a carrot nose","A snowman"],["🌙","Shines at night, sleeps all day","The Moon"],["🐧","A bird that swims but can't fly","A penguin"],["🎁","Waits under the tree for you","A present"],["🦊","Orange, clever, fluffy tail","A fox"]];
 const el=id=>document.getElementById(id);let i=0,mode=0;
 function ny(){const d=new Date(),t=new Date(d.getFullYear()+(d.getMonth()===0&&d.getDate()<15?0:1),0,1),n=Math.ceil((t-d)/864e5);return n>0&&n<40?n:0}
