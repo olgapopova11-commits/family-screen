@@ -533,6 +533,7 @@ body .tint{background:none!important}
 .glass{background:rgba(255,235,225,.13)}
 .shareqr{display:flex;gap:18px;align-items:center;margin:16px 0;padding:14px;border-radius:20px;background:rgba(255,255,255,.12)}.shareqr img{width:150px;height:150px;border-radius:12px;background:#fff}.shareqr b{display:block;font-size:22px}.shareqr span{opacity:.8}
 .cards>article.otd .sq{height:calc(var(--vh,1vh)*28)!important}
+.pg{position:relative}.pg img{width:100%;display:block}.pgx{position:absolute;top:8px;right:8px;width:52px;height:52px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:24px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -754,7 +755,7 @@ function createClient() { return { from: B, auth: { getSession: async () => ({ d
 const SB_URL = "https://svjlqxkqvvanclemddce.supabase.co";
 const SB_KEY = "sb_publishable_YHELTOfBVYlvmLKTAb99ww_RWTwf6bb";
 const sb = createClient(SB_URL, SB_KEY);
-const APP_VER = "1796649058";
+const APP_VER = "1796649235";
 /* новая версия на сайте — телевизор перезагрузится сам */
 setInterval(async () => { try { const t = await (await fetch("version.txt?" + Date.now(), { cache: "no-store" })).text(); const v = t.trim(); if (v && v !== APP_VER && new URLSearchParams(location.search).get("v") !== v && !document.querySelector("#formOv.open, #camOv.open, #loginOv.open")) location.replace(location.pathname + "?v=" + v); } catch (e) {} }, 5 * 60000);
 /* ---------- Леона: контент по возрасту (месяцы) ---------- */
@@ -1720,7 +1721,7 @@ addEventListener("load",()=>{const m=el("magic");if(!m)return;show();
 let L=[],i=0;const b=document.createElement("div");b.id="lbx";b.innerHTML='<img alt=""><button class="lp">‹</button><button class="ln">›</button><button class="lc">✕</button>';
 const sh=()=>{b.querySelector("img").src=L[i]};window.__lbxShow=u=>{L=[u];i=0;sh();b.classList.add("on");clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove("on"),10*60*1000)};const close=()=>b.classList.remove("on");
 addEventListener("load",()=>{document.body.appendChild(b);
- document.addEventListener("click",e=>{const im=e.target.closest&&e.target.closest("#pgrid img");if(!im)return;L=[...document.querySelectorAll("#pgrid img")].map(x=>x.src);i=L.indexOf(im.src);sh();b.classList.add("on")});
+ document.addEventListener("click",e=>{const im=e.target.closest&&e.target.closest("#pgrid img");if(!im)return;const A=[...document.querySelectorAll("#pgrid img")];L=A.map(x=>x.dataset.full||x.src);i=A.indexOf(im);sh();b.classList.add("on")});
  b.querySelector(".lp").onclick=e=>{e.stopPropagation();i=(i-1+L.length)%L.length;sh()};
  b.querySelector(".ln").onclick=e=>{e.stopPropagation();i=(i+1)%L.length;sh()};
  b.onclick=close;addEventListener("keydown",e=>{if(!b.classList.contains("on"))return;if(e.key==="Escape"||e.key==="Backspace")close();if(e.key==="ArrowRight")b.querySelector(".ln").click();if(e.key==="ArrowLeft")b.querySelector(".lp").click()})});
@@ -1836,9 +1837,9 @@ async function loadPhotoUrls() {
     for (let i = 0; i < man.length; i += 300) { const part = man.slice(i, i + 300); const { data } = await sb.storage.from("photos").createSignedUrls(part.map(m => m.p), 60 * 60 * 24); (data || []).forEach((x, k) => x.signedUrl && fam.push({ u: x.signedUrl, path: part[k].p, own: true, v: false, w: part[k].w, h: part[k].h, t: part[k].t })); }
   } catch (e) {}
   own = own.concat(fam);
-  window.__memPool = [...fam.map(x => ({ ...x, ms: x.t * 1000 })), ...(S.album || []).filter(x => !x.v && x.t).map(x => ({ ...x, ms: x.t }))];
-  if (window.onThisDay) onThisDay();
   try { S.hidden = new Set((await q(sb.from("hidden_media").select("u"))).map(x => x.u)); } catch (e) { S.hidden = S.hidden || new Set(); }
+  window.__memPool = [...fam.map(x => ({ ...x, ms: x.t * 1000 })), ...(S.album || []).filter(x => !x.v && x.t).map(x => ({ ...x, ms: x.t }))].filter(it => !S.hidden.has(it.own ? it.path : it.u));
+  if (window.onThisDay) onThisDay();
   const first = !SLIDES.length;
   SLIDES = buildSlides([...own, ...(S.album || [])].filter(it => !S.hidden.has(it.own ? it.path : it.u)));
   // случайный порядок без повторов, пока не покажутся все; помним, что уже было, даже после перезагрузки
@@ -1848,7 +1849,7 @@ async function loadPhotoUrls() {
   if (!fresh.length) store.set("fs-shown", []);
   SLIDES = shuffle(fresh.length ? fresh : SLIDES.slice());
   window.__markShown = g => { const a = store.get("fs-shown", []); a.push(keyOf(g)); if (a.length > 3000) a.splice(0, a.length - 3000); store.set("fs-shown", a); };
-  renderPhotoGrid([...own.map(x => x.u), ...(S.album || []).map(x => x.u + "=w400-h400-c-no")]);
+  renderPhotoGrid([...own, ...(S.album || []).filter(x => !x.v).map(x => ({ ...x, th: x.u + "=w400-h400-c-no" }))].filter(it => !S.hidden.has(it.own ? it.path : it.u)));
   if (SLIDES.length && first) { document.querySelectorAll(".photo.demo").forEach(p => p.remove()); $("realPhotos").innerHTML = `<div class="photo"></div><div class="photo"></div>`; slideI = -1; startSlides(); }
   else if (!SLIDES.length) startSlides();
 }
@@ -1860,7 +1861,9 @@ async function hideMedia(it, cell) {
   SLIDES = SLIDES.map(g => g.filter(x => (x.own ? x.path : x.u) !== key)).filter(g => g.length);
   cell.style.opacity = ".15"; clearTimeout(slideT); slideT = setTimeout(nextSlide, 800);
 }
-function renderPhotoGrid(urls) { $("pgrid").innerHTML = urls.map(u => `<img src="${u}" alt="" loading="lazy">`).join(""); }
+let GRID = [];
+function renderPhotoGrid(items) { GRID = items; $("pgrid").innerHTML = items.map((it, i) => `<div class="pg"><img src="${it.th || it.u}" data-full="${it.th ? it.u + "=w1920-h1920" : it.u}" alt="" loading="lazy"><button class="pgx" data-i="${i}" aria-label="Скрыть">✕</button></div>`).join(""); }
+document.addEventListener("click", async e => { const b = e.target.closest && e.target.closest(".pgx"); if (!b) return; e.stopPropagation(); e.preventDefault(); const it = GRID[+b.dataset.i]; if (!it) return; const key = it.own ? it.path : it.u; b.parentNode.remove(); S.hidden.add(key); SLIDES = SLIDES.map(g => g.filter(x => (x.own ? x.path : x.u) !== key)).filter(g => g.length); if (window.__memPool) window.__memPool = window.__memPool.filter(x => (x.own ? x.path : x.u) !== key); try { await q(sb.from("hidden_media").insert({ u: key })); } catch (er) {} }, true);
 window.__nextSlide = () => nextSlide();
 function nextSlide() {
   clearTimeout(slideT); if (window.__sleep) { slideT = setTimeout(nextSlide, 60000); return; } if (!SLIDES.length) return;
