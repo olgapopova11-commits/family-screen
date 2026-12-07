@@ -532,6 +532,7 @@ body .tint{background:none!important}
 #skyCv{opacity:.55}
 .glass{background:rgba(255,235,225,.13)}
 .shareqr{display:flex;gap:18px;align-items:center;margin:16px 0;padding:14px;border-radius:20px;background:rgba(255,255,255,.12)}.shareqr img{width:150px;height:150px;border-radius:12px;background:#fff}.shareqr b{display:block;font-size:22px}.shareqr span{opacity:.8}
+.cards>article.otd .sq{height:calc(var(--vh,1vh)*28)!important}
 </style>
 </head>
 <body>
@@ -753,7 +754,7 @@ function createClient() { return { from: B, auth: { getSession: async () => ({ d
 const SB_URL = "https://svjlqxkqvvanclemddce.supabase.co";
 const SB_KEY = "sb_publishable_YHELTOfBVYlvmLKTAb99ww_RWTwf6bb";
 const sb = createClient(SB_URL, SB_KEY);
-const APP_VER = "1796648532";
+const APP_VER = "1796649006";
 /* новая версия на сайте — телевизор перезагрузится сам */
 setInterval(async () => { try { const t = await (await fetch("version.txt?" + Date.now(), { cache: "no-store" })).text(); const v = t.trim(); if (v && v !== APP_VER && new URLSearchParams(location.search).get("v") !== v && !document.querySelector("#formOv.open, #camOv.open, #loginOv.open")) location.replace(location.pathname + "?v=" + v); } catch (e) {} }, 5 * 60000);
 /* ---------- Леона: контент по возрасту (месяцы) ---------- */
@@ -1163,7 +1164,7 @@ function renderHints() {
     const tp = bEnt().filter(x => x.kind === "temp" && now - new Date(x.at) < 12 * 36e5).pop();
     if (tp && +tp.value >= 37.5) out.push(["med", `${l.hTempAt} ${tp.value}° ${hm(new Date(tp.at))}`, "baby"]);
   }
-  if (window.__wearTxt && t !== "night") out.unshift(["wear", esc(window.__wearTxt), "home"]);
+
   const tm = new Date(); tm.setDate(tm.getDate() + 1); const tmS = tm.toDateString();
   S.events.filter(e => new Date(e.starts_at).toDateString() === tmS).slice(0, 1).forEach(e => out.push(["cal", `${l.hTomorrow}: ${esc(e.title)}${e.all_day ? "" : " " + hm(new Date(e.starts_at))}`, "home"]));
   S.kids.forEach(k => { if (!k.birth_date) return; const b = new Date(k.birth_date), n = new Date(); n.setHours(0, 0, 0, 0); let nx = new Date(n.getFullYear(), b.getMonth(), b.getDate()); if (nx < n) nx.setFullYear(nx.getFullYear() + 1); const dd = Math.round((nx - n) / 864e5); if (dd <= 14) out.push(["cake", `${l.hBday}: ${esc(k.name)} ${dd ? `${l.hBdayIn} ${dd} ${l.hDays}` : "— " + l.today + "!"}`, "kids"]); });
